@@ -7,7 +7,7 @@ This directory contains all generated graphs, reports, and analysis results from
 ### Degradation Analysis
 | File | Title | Description |
 |------|-------|-------------|
-| `01_capacity_degradation.png` | Real Battery Capacity Degradation | Discharge capacity over recorded cycles for B0005, B0006, B0007, B0018 |
+| `01_capacity_degradation.png` | Real Battery Capacity Degradation | Discharge capacity over recorded cycles for the datasets|
 | `02_soh_trajectory.png` | Battery State of Health Trajectory | SoH (%) over cycles with 80% end-of-life reference line |
 | `03_capacity_fade.png` | Capacity Fade Over Time | Percentage of capacity lost per cycle |
 | `04_capacity_fade_comparison.png` | Capacity Fade Across Battery Cycles | Comparative fade rates between all four batteries |
