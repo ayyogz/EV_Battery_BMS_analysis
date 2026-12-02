@@ -1239,7 +1239,6 @@ with open(
 print("\nFINAL BATTERY SUMMARY")
 print(summary)
 
-print("\nPROJECT COMPLETED")
 print("Graphs:", GRAPHS)
 print("Reports:", REPORTS)
 print("Results:", RESULTS)
