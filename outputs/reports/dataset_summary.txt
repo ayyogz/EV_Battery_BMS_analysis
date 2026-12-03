@@ -1,0 +1,14 @@
+NASA Lithium-Ion Battery Aging Dataset
+Battery files: B0005, B0006, B0007, B0018
+Total operations: 2167
+Charge records: 644
+Discharge records: 636
+Impedance records: 887
+SoH = measured discharge capacity / initial discharge capacity * 100
+RUL = observed discharge cycles until the first 80% SoH crossing.
+C-rate uses an assumed nominal capacity of 2 Ah.
+DoD is estimated by integrating measured discharge current.
+The battery files are separate single-cell experiments.
+The voltage difference matrix compares separate experiments.
+Nyquist plotting requires frequency-resolved complex impedance.
+The selected data does not contain thermal runaway event labels.

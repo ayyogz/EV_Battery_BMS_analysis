@@ -1,0 +1,6 @@
+rows: 636
+missing_values: {'battery': 0, 'cycle': 0, 'capacity': 0, 'SoH': 0, 'temperature': 0, 'voltage': 0}
+duplicate_rows: 0
+invalid_capacity_rows: 0
+invalid_soh_rows: 0
+invalid_temperature_rows: 0

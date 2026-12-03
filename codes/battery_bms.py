@@ -131,8 +131,10 @@ def extract_battery(battery_name):
     records = []
 
     for operation_number, operation in enumerate(operations, start=1):
-        kind = get_text(get_field(operation, "type")).lower()
-        data = get_field(operation, "data")
+        # New mat file format: operation is a tuple-like structure
+        # op[0] = operation type (string), op[3] = structured data array
+        kind = get_text(operation[0]).lower() if len(operation) > 0 else ""
+        data = operation[3] if len(operation) > 3 and operation[3] is not None else None
 
         if data is None:
             continue
@@ -176,7 +178,7 @@ def extract_battery(battery_name):
                 currents = currents[order]
 
                 if times[-1] > times[0]:
-                    discharged_ah = np.trapz(currents, times) / 3600.0
+                    discharged_ah = np.trapezoid(currents, times) / 3600.0
                     estimated_dod = min(
                         100.0,
                         discharged_ah / NOMINAL_CAPACITY * 100.0
@@ -524,10 +526,13 @@ model_data["ambient_temperature"] = model_data[
     "ambient_temperature"
 ].fillna(model_data["temperature"])
 
-model_data = model_data.replace(
-    [np.inf, -np.inf],
-    np.nan
-)
+# Only replace inf values in numeric columns, not in array columns
+numeric_cols = model_data.select_dtypes(include=[np.number]).columns
+for col in numeric_cols:
+    model_data[col] = model_data[col].replace(
+        [np.inf, -np.inf],
+        np.nan
+    )
 
 stat_data = model_data.dropna(
     subset=[

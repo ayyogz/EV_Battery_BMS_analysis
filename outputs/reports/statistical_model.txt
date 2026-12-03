@@ -1,0 +1,32 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:          capacity_fade   R-squared:                       0.933
+Model:                            OLS   Adj. R-squared:                  0.933
+Method:                 Least Squares   F-statistic:                     1469.
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):               0.00
+Time:                        08:33:21   Log-Likelihood:                -1561.5
+No. Observations:                 636   AIC:                             3137.
+Df Residuals:                     629   BIC:                             3168.
+Df Model:                           6                                         
+Covariance Type:            nonrobust                                         
+====================================================================================================
+                                       coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------------------
+Intercept                          244.3293     16.048     15.225      0.000     212.815     275.843
+estimated_C_rate                  -163.1185     16.995     -9.598      0.000    -196.493    -129.744
+estimated_DoD                       -2.9242      0.227    -12.855      0.000      -3.371      -2.477
+bs(ambient_temperature, df=3)[0]     3.4541      2.192      1.576      0.116      -0.850       7.758
+bs(ambient_temperature, df=3)[1]     0.6187      1.029      0.601      0.548      -1.403       2.640
+bs(ambient_temperature, df=3)[2]     5.5936      1.473      3.799      0.000       2.702       8.485
+estimated_C_rate:estimated_DoD       2.0822      0.235      8.874      0.000       1.621       2.543
+==============================================================================
+Omnibus:                       48.902   Durbin-Watson:                   0.033
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               57.649
+Skew:                           0.724   Prob(JB):                     3.03e-13
+Kurtosis:                       2.716   Cond. No.                     2.28e+04
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 2.28e+04. This might indicate that there are
+strong multicollinearity or other numerical problems.
